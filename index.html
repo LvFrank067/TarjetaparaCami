@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login de Amor ❤️</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("fondo.jpg") no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    /* Fondo animado solo en móviles */
+    @media (max-width: 768px) {
+      body {
+        animation: moverFondo 20s linear infinite;
+        background-attachment: scroll;
+      }
+
+      @keyframes moverFondo {
+        0%   { background-position: center top; }
+        50%  { background-position: center bottom; }
+        100% { background-position: center top; }
+      }
+    }
+
+    /* Tarjeta */
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 320px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      color: #e60073;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #e60073, #ff4da6);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #cc005f, #e60073);
+      transform: scale(1.05);
+    }
+
+    #mensaje {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Corazones animados */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff4da6;
+      font-size: 20px;
+      animation: caer 6s linear infinite;
+      z-index: 1;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Bienvenida 💖</h2>
+    <input type="text" id="nombre" placeholder="Escribe tu nombre"><br>
+    <input type="text" id="lugar" placeholder="¿Dónde nos vimos por primera vez?"><br>
+    <input type="text" id="fecha" placeholder="¿Qué número es nuestra fecha?"><br>
+    <input type="text" id="color" placeholder="Escribe tu color favorito"><br>
+    <button onclick="verificar()">Entrar</button>
+    <p id="mensaje" style="color:red;"></p>
+  </div>
+
+  <script>
+    function verificar() {
+      let nombre = document.getElementById("nombre").value.toLowerCase();
+      let lugar = document.getElementById("lugar").value.toLowerCase();
+      let fecha = document.getElementById("fecha").value.toLowerCase();
+      let color = document.getElementById("color").value.toLowerCase();
+
+      if (nombre === "cami" && lugar === "plaza vea" && fecha === "15" && color === "purpura") {
+        window.location.href = "amor.html"; // redirige a la otra página
+      } else {
+        document.getElementById("mensaje").innerText = "Responde bien a todas las preguntas ❤️";
+      }
+    }
+
+    // Generar corazones animados
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("heart");
+      corazon.innerHTML = "💖";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 15 + 15 + "px";
+      corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 6000);
+    }
+
+    setInterval(crearCorazon, 500);
+  </script>
+</body>
+</html>
